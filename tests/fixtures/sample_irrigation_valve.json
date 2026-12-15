@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "title": "Self-Cleaning Drip Irrigation Valve with Flow Feedback",
+    "slug": "self_cleaning_drip_irrigation_valve_with_flow_feedback",
+    "date_generated": "2026-03-10",
+    "invention_type": [
+      "mechanical",
+      "fluidic",
+      "electronic"
+    ],
+    "schema_version": "1.0"
+  },
+  "background": {
+    "inventors": [
+      {
+        "full_legal_name": "Jordan A. Rivera",
+        "work_email": "jordan.rivera@example-synthetic.test",
+        "phone": "555-010-0142",
+        "home_address": "123 Fictional Ave, Springfield, ST 00000",
+        "citizenship": "United States"
+      },
+      {
+        "full_legal_name": "Priya S. Nair",
+        "work_email": "priya.nair@example-synthetic.test",
+        "phone": "555-010-0198",
+        "home_address": "456 Placeholder Rd, Rivertown, ST 00000",
+        "citizenship": "India"
+      }
+    ],
+    "entity_status": {
+      "any_inventor_income_over_threshold": false,
+      "any_inventor_over_4_prior_apps": false,
+      "assigned_to_business_entity": true,
+      "company_meets_1_or_2": false
+    }
+  },
+  "disclosure_timeline": {
+    "first_successful_trial": {
+      "date": "2026-01-12",
+      "details": "On a workshop test bench, the prototype closed to no measurable leak after 30 days of cycling on water with a hardness of 300 mg/L as CaCO3."
+    },
+    "external_disclosures": [
+      {
+        "date": "2026-02-05",
+        "party": "Fictional Valley Growers LLC",
+        "nature": "Showed the prototype to the farm manager and ran one cleaning cycle on a bench supply.",
+        "under_nda": true,
+        "materials_ref": "Demo video demo_2026_02_05.mp4 and a one-page spec sheet"
+      }
+    ],
+    "external_uses": [
+      {
+        "date": "2026-02-20",
+        "party": "Fictional Valley Growers LLC",
+        "nature": "The farm's crew ran two prototype valves unsupervised for one week on a 50 m drip line.",
+        "under_nda": true,
+        "materials_ref": "Field notes field_notes_2026_02_20.pdf"
+      }
+    ]
+  },
+  "problem": {
+    "problem_statement": "Small solenoid valves on drip-irrigation lines stop closing fully after about two weeks on hard water. Scale builds up on the valve seat, the diaphragm no longer seats evenly, and each valve leaks about 0.3 L/h while it is supposed to be shut, which overwaters the plants nearest the valve.",
+    "existing_solutions": "Standard normally-closed diaphragm valves press a bare rubber diaphragm against a molded plastic seat, and scale bonds to both within weeks. Growers either flush the lines with acid, which means shutting the system down, or replace the valves each season. Timers that drive these valves do not know whether a valve has actually closed.",
+    "associated_products_tech_areas": [
+      "Drip irrigation",
+      "Greenhouse automation",
+      "Low-pressure fluid control",
+      "Water metering"
+    ]
+  },
+  "invention": {
+    "summary": "A battery-powered drip-irrigation valve that cleans its own seat. After each watering cycle it flutters the diaphragm against a low-stick seat to break off fresh scale, then uses a flow sensor to confirm that the valve has closed, and repeats the cleaning if it has not.",
+    "operating_principle": "Fresh scale is brittle and bonds weakly to a fluoropolymer surface. Rapidly lifting and dropping the diaphragm while a little water still flows cracks that layer and rinses it away before it hardens, and a downstream flow reading shows whether the seal is complete.",
+    "operation_steps": [
+      "The controller energizes the solenoid, which lifts the pilot plunger and lets line pressure raise the diaphragm off the seat.",
+      "Water flows through the valve for the programmed watering time.",
+      "At the end of the cycle the controller pulses the solenoid 6 times at 5 Hz, so the diaphragm flutters against the seat and breaks off fresh scale.",
+      "The water passing during the pulses rinses the loosened scale downstream through a 1.5 mm flush groove.",
+      "The controller releases the solenoid and the diaphragm closes against the seat.",
+      "After a 10 s settling time the controller reads the flow sensor for 60 s.",
+      "If the flow is above 0.1 L/h, the controller repeats the cleaning pulses, up to 3 times, and then reports a fault."
+    ],
+    "components": [
+      {
+        "name": "Valve seat",
+        "function": "Gives the diaphragm a smooth, low-stick surface to close against.",
+        "structure": "A 4 mm-wide stainless steel ring with a PTFE coating, pressed into the valve body, with a 1.5 mm flush groove around its outer edge.",
+        "relationships": [
+          {
+            "to": "Valve body",
+            "nature": "pressed into"
+          },
+          {
+            "to": "Diaphragm",
+            "nature": "closed against by"
+          }
+        ],
+        "materials": [
+          "316 stainless steel",
+          "PTFE coating"
+        ],
+        "parameters": [
+          {
+            "name": "seat width",
+            "value_or_range": "4",
+            "units": "mm",
+            "notes": ""
+          },
+          {
+            "name": "coating thickness",
+            "value_or_range": "20-30",
+            "units": "µm",
+            "notes": "range across the first batch of 12 seats"
+          }
+        ]
+      },
+      {
+        "name": "Diaphragm",
+        "function": "Opens and closes the water path, and strikes the seat during cleaning.",
+        "structure": "A fabric-reinforced fluorosilicone disc, 28 mm in diameter and 1.2 mm thick, clamped at its rim between the valve body and the bonnet.",
+        "relationships": [
+          {
+            "to": "Valve seat",
+            "nature": "closes against"
+          },
+          {
+            "to": "Pilot plunger",
+            "nature": "raised and released by pressure controlled by"
+          }
+        ],
+        "materials": [
+          "fluorosilicone",
+          "polyester fabric"
+        ],
+        "parameters": [
+          {
+            "name": "diameter",
+            "value_or_range": "28",
+            "units": "mm",
+            "notes": ""
+          },
+          {
+            "name": "thickness",
+            "value_or_range": "1.2",
+            "units": "mm",
+            "notes": ""
+          },
+          {
+            "name": "lift during cleaning",
+            "value_or_range": "0.4-0.6",
+            "units": "mm",
+            "notes": "full lift when watering is 2 mm"
+          }
+        ]
+      },
+      {
+        "name": "Solenoid and pilot plunger",
+        "function": "Controls the pressure above the diaphragm so that a small coil can move it.",
+        "structure": "A 9 V latching solenoid with a spring-loaded plunger that covers a 0.8 mm pilot port in the bonnet.",
+        "relationships": [
+          {
+            "to": "Diaphragm",
+            "nature": "vents the chamber above"
+          },
+          {
+            "to": "Controller board",
+            "nature": "driven by"
+          }
+        ],
+        "materials": [
+          "copper coil",
+          "430F stainless steel plunger"
+        ],
+        "parameters": [
+          {
+            "name": "supply voltage",
+            "value_or_range": "9",
+            "units": "V",
+            "notes": ""
+          },
+          {
+            "name": "pulse energy",
+            "value_or_range": "45",
+            "units": "mJ",
+            "notes": "per open or close pulse"
+          }
+        ]
+      },
+      {
+        "name": "Flow sensor",
+        "function": "Shows whether the valve has really closed.",
+        "structure": "A thermal flow sensor in a narrowed section of the outlet, 15 mm downstream of the seat.",
+        "relationships": [
+          {
+            "to": "Valve body",
+            "nature": "mounted in the outlet of"
+          },
+          {
+            "to": "Controller board",
+            "nature": "read by"
+          }
+        ],
+        "materials": [
+          "ceramic sensing element",
+          "acetal housing"
+        ],
+        "parameters": [
+          {
+            "name": "lowest reliable reading",
+            "value_or_range": "0.05",
+            "units": "L/h",
+            "notes": ""
+          },
+          {
+            "name": "sampling interval",
+            "value_or_range": "1",
+            "units": "s",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "name": "Controller board",
+        "function": "Runs the watering schedule, the cleaning pulses and the leak check.",
+        "structure": "A circuit board with a low-power microcontroller and a solenoid driver, in a sealed compartment above the bonnet.",
+        "relationships": [
+          {
+            "to": "Solenoid and pilot plunger",
+            "nature": "drives"
+          },
+          {
+            "to": "Flow sensor",
+            "nature": "reads"
+          },
+          {
+            "to": "Battery",
+            "nature": "powered by"
+          }
+        ],
+        "materials": [
+          "FR4 circuit board",
+          "silicone conformal coating"
+        ],
+        "parameters": [
+          {
+            "name": "leak threshold",
+            "value_or_range": "0.1",
+            "units": "L/h",
+            "notes": "averaged over 60 s"
+          }
+        ]
+      }
+    ],
+    "distinctions": [
+      {
+        "vs": "the standard diaphragm valves described under What Exists Now",
+        "difference": "The valve cleans its seat mechanically at the end of every cycle, while the scale is fresh, instead of relying on acid flushing or replacement.",
+        "why_it_matters": "On the same 300 mg/L bench supply, standard valves leaked about 0.3 L/h after two weeks, while the prototype showed no measurable leak after 30 days."
+      },
+      {
+        "vs": "irrigation timers that open and close a valve on a schedule",
+        "difference": "The controller measures flow after closing and cleans again if water is still passing.",
+        "why_it_matters": "A valve that has not sealed is caught within about 70 s of closing, instead of when a grower notices wet soil."
+      }
+    ],
+    "key_features": [
+      "End-of-cycle flutter that breaks off scale before it hardens",
+      "Flow check after every closing, with automatic repeat cleaning",
+      "Flush groove that carries loosened scale away from the seat",
+      "Latching solenoid, so the valve uses no power while it stays open or closed"
+    ],
+    "prototype_challenges": [
+      "The first prototype ran one long cleaning pulse. It lifted the diaphragm but did not crack the scale. Short pulses at 5 Hz did, because the diaphragm strikes the seat each time.",
+      "An EPDM diaphragm swelled after a few weeks with liquid fertilizer in the line and stopped sealing. Changing to fluorosilicone stopped the swelling.",
+      "Without the flush groove, loosened flakes settled back on the seat and held the valve open. The groove gave them a path downstream."
+    ],
+    "alternative_embodiments": [
+      "A motor-driven cam that flutters the diaphragm, in place of solenoid pulses.",
+      "A seat made entirely of solid PTFE or PFA instead of a coated steel ring.",
+      "A pressure sensor on each side of the valve, in place of the flow sensor, to detect a leak from the pressure difference.",
+      "One controller and flow sensor serving several valves on a shared manifold, checked one at a time."
+    ],
+    "parameters_global": [
+      {
+        "name": "operating pressure",
+        "value_or_range": "50-200",
+        "units": "kPa",
+        "notes": "range tested"
+      },
+      {
+        "name": "flow when open",
+        "value_or_range": "20-120",
+        "units": "L/h",
+        "notes": "depends on the drip line"
+      },
+      {
+        "name": "cleaning pulse rate",
+        "value_or_range": "3-8",
+        "units": "Hz",
+        "notes": "5 Hz worked best"
+      },
+      {
+        "name": "pulses per cleaning",
+        "value_or_range": "4-10",
+        "units": "",
+        "notes": "6 used in the prototype"
+      },
+      {
+        "name": "water hardness tested",
+        "value_or_range": "150-300",
+        "units": "mg/L as CaCO3",
+        "notes": ""
+      },
+      {
+        "name": "battery life",
+        "value_or_range": "about 8",
+        "units": "months",
+        "notes": "estimated from pulse energy at two cycles a day, not measured"
+      }
+    ]
+  },
+  "drawings_references": [
+    {
+      "label": "Valve cross-section",
+      "type": "CAD drawing",
+      "description": "Section view showing the seat, flush groove, diaphragm, pilot port and plunger.",
+      "filename_or_link": "valve_section_v3.step"
+    },
+    {
+      "label": "Control sequence",
+      "type": "diagram",
+      "description": "Timeline of the watering, cleaning, closing and leak-check steps.",
+      "filename_or_link": "control_sequence_v2.pdf"
+    },
+    {
+      "label": "Seat comparison photo",
+      "type": "photo",
+      "description": "A standard valve seat with visible scale beside the prototype seat, both after 30 days on the bench.",
+      "filename_or_link": "seat_comparison_2026_01_12.jpg"
+    }
+  ],
+  "open_gaps": [
+    "Diaphragm wear from the cleaning pulses has not been measured beyond 30 days; the inventors expect a season but have no cycle count.",
+    "Behavior above 300 mg/L water hardness is unknown.",
+    "The inventors asked whether the February farm trial affects when they need to file. Recorded here for their patent professional."
+  ]
+}
