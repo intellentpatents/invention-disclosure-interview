@@ -17,7 +17,7 @@ Here is part of the [fictional sample](tests/fixtures/sample_irrigation_valve_me
 
 | Your tool | How to set it up | Tested by us |
 |---|---|---|
-| Claude app (web or desktop) | [Upload the ZIP](#claude-app) | Not yet |
+| Claude app (web or desktop) | [Upload the ZIP](#claude-app) | No |
 | Claude Code | [Install the folder](#coding-agents) | Yes, on Windows, December 2026 |
 | Codex | [Install the folder](#coding-agents) | Yes, on Windows, December 2026 |
 | Gemini CLI | [Install the folder](#coding-agents) | No |
@@ -25,7 +25,7 @@ Here is part of the [fictional sample](tests/fixtures/sample_irrigation_valve_me
 | GitHub Copilot in VS Code | [Install the folder](#coding-agents) | No |
 | Gemini app | [Upload the ZIP](#gemini-app) | No |
 | ChatGPT Business, Enterprise, Healthcare or Edu | [Upload the ZIP](#chatgpt) | No |
-| ChatGPT Free or Plus | [Paste the prompt](#any-other-chat-app) | Not yet |
+| ChatGPT Free or Plus | [Paste the prompt](#any-other-chat-app) | No |
 | Any other chat app | [Paste the prompt](#any-other-chat-app) | No |
 
 Where the last column says "No", the steps come from that tool's own documentation, checked in December 2026, and were not tested by us. The macOS and Linux commands below have not been run on those systems. Menus move, so follow the linked page if it disagrees.
